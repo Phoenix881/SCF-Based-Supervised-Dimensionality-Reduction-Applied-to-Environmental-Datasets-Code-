@@ -1,0 +1,51 @@
+measurement,training_censored_percent,validation_censored_percent,test_censored_percent,inclusion
+5-Day Biochemical Oxygen Demand (mg/L),4.11,7.22,13.16,Keep
+Aluminium (μg/L),51.60,89.63,88.93,Exclude >50% training censoring
+Ammonia-Nitrogen (mg/L),0.84,1.83,0.71,Keep
+Anionic Surfactants (as Manoxol OT) (mg/L),65.06,65.55,63.27,Exclude >50% training censoring
+Antimony (μg/L),98.63,98.98,99.34,Exclude >50% training censoring
+Arsenic (μg/L),58.19,56.00,59.44,Exclude >50% training censoring
+Barium (μg/L),0.01,0.00,0.05,Keep
+Beryllium (μg/L),99.89,100.00,100.00,Exclude >50% training censoring
+Boron (μg/L),56.66,56.20,58.98,Exclude >50% training censoring
+Cadmium (μg/L),93.48,97.66,96.79,Exclude >50% training censoring
+Chemical Oxygen Demand (mg/L),6.76,0.91,1.79,Keep
+Chloride (mg/L),28.74,23.88,22.35,Keep
+Chlorophyll-𝘢 (μg/L),8.21,3.35,1.94,Keep
+Chromium (μg/L),76.80,85.67,76.84,Exclude >50% training censoring
+Conductivity (μS/cm),0.00,0.00,0.00,Keep
+Copper (μg/L),26.04,34.76,38.06,Keep
+Cyanide (mg/L),99.59,100.00,99.39,Exclude >50% training censoring
+Dissolved Oxygen (%saturation),0.00,0.00,0.00,Exclude second oxygen measure
+Dissolved Oxygen (mg/L),0.00,0.00,0.00,Keep
+Faecal Coliforms (counts/100mL),1.25,1.22,1.28,Exclude microbial proxy
+Flow (m³/s),0.00,0.00,0.00,Exclude station-level missingness
+Fluoride (mg/L),32.19,33.94,25.51,Keep
+Free Hydrogen Sulphide (mg/L),99.76,100.00,99.85,Exclude >50% training censoring
+Iron (μg/L),26.68,50.10,49.59,Keep
+Lead (μg/L),84.07,99.59,99.54,Exclude >50% training censoring
+Manganese (μg/L),24.30,27.54,24.69,Keep
+Mercury (μg/L),99.96,99.80,99.69,Exclude >50% training censoring
+Molybdenum (μg/L),55.64,50.81,52.04,Exclude >50% training censoring
+Nickel (μg/L),43.98,22.56,46.43,Keep
+Nitrate-Nitrogen (mg/L),2.08,2.13,1.12,Keep
+Nitrite-Nitrogen (mg/L),10.41,3.86,7.55,Keep
+Oil and Grease (mg/L),91.49,93.80,92.09,Exclude >50% training censoring
+Orthophosphate Phosphorus (mg/L),3.44,4.27,0.15,Keep
+pH,0.00,0.00,0.00,Keep
+Phaeopigment (μg/L),12.94,22.66,18.83,Keep
+Salinity (psu),0.00,0.00,0.00,Exclude redundant salinity measure
+Silica (as SiO₂) (mg/L),0.26,0.00,0.00,Keep
+Silver (μg/L),99.95,99.90,100.00,Exclude >50% training censoring
+Sulphide (mg/L),89.97,93.29,87.60,Exclude >50% training censoring
+Suspended solids (mg/L),1.43,0.30,2.40,Keep
+Thallium (μg/L),99.99,100.00,100.00,Exclude >50% training censoring
+Total Kjeldahl Nitrogen (mg/L),1.02,1.12,4.29,Keep
+Total Organic Carbon (mg/L),11.08,3.05,3.37,Keep
+Total Phosphorus (mg/L),8.42,6.61,1.53,Keep
+Total Solids (mg/L),0.00,0.00,0.00,Keep
+Total Volatile Solids (mg/L),0.03,0.00,0.00,Keep
+Turbidity (NTU),0.00,0.00,0.00,Keep
+Vanadium (μg/L),87.98,86.79,92.19,Exclude >50% training censoring
+Water Temperature (°C),0.00,0.00,0.00,Keep
+Zinc (μg/L),36.29,71.95,66.38,Keep

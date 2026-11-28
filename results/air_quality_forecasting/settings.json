@@ -1,0 +1,108 @@
+{
+  "protocol": {
+    "stations": [
+      "Central/Western",
+      "Southern",
+      "Eastern",
+      "Kwun Tong",
+      "Kwai Chung",
+      "Tsuen Wan",
+      "Tseung Kwan O",
+      "Yuen Long",
+      "Tuen Mun",
+      "Tung Chung",
+      "Tai Po",
+      "Sha Tin",
+      "Tap Mun",
+      "Causeway Bay",
+      "Central",
+      "Mong Kok"
+    ],
+    "target": "Tuen Mun",
+    "classes": [
+      "1–3",
+      "4–6",
+      "7+"
+    ],
+    "reporting_years": {
+      "train": 2022,
+      "validation": 2023,
+      "test": 2024
+    },
+    "history_hours": 24,
+    "lead_hours": 6,
+    "underlying_average_hours": 3,
+    "minimum_direct_cells": 346,
+    "feature_order": "24 lags from t-23 to t, then the listed stations within each lag",
+    "eligibility": "Full [t-25,t+6] in one reporting year; direct Tuen Mun at t and t+6.",
+    "missing": "Blank, placeholder and asterisked substitutions are missing. Encode 10+ as 11.",
+    "preprocess": "Median per station-lag, then mean and population SD. Fit on 2022 only.",
+    "model_fit": "Fit on 2022, including after selection. Five uniform Euclidean neighbors.",
+    "persistence": "Use the direct Tuen Mun class at origin t.",
+    "pca": "Full SVD with centering and no whitening.",
+    "scatters": "Divide both by N; add alpha I to within-class scatter.",
+    "knn": {
+      "n_neighbors": 5,
+      "weights": "uniform",
+      "metric": "euclidean",
+      "algorithm": "kd_tree",
+      "n_jobs": 1
+    },
+    "scf": {
+      "tol": 1e-10,
+      "max_iter": 100
+    },
+    "dimensions_grid": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "alpha_grid": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "selection": "Maximize the mean of PCA and SCF validation macro F1 at common k. Exact ties take the smaller k, then the smaller alpha.",
+    "audited_snapshot_sha256": "078e22a6f8196c43a859ae483a9d25147f3441c17f551b6469f7569991537935"
+  },
+  "selected": {
+    "dimensions": 16,
+    "alpha": 0.001,
+    "mean_validation_macro_f1": 0.6276171967247988
+  },
+  "train": {
+    "windows": 8179,
+    "class_counts": [
+      5077,
+      2822,
+      280
+    ],
+    "origin_days_with_high_target": 47,
+    "complete_windows": 1409,
+    "missing_cells": 77283,
+    "missing_fraction": 0.02460665270815503,
+    "first_origin": "2022-01-02T02:00:00+08:00",
+    "last_origin": "2022-12-31T18:00:00+08:00",
+    "first_underlying_hour": "2022-01-01T01:00:00+08:00",
+    "last_target_hour": "2023-01-01T00:00:00+08:00"
+  },
+  "validation": {
+    "windows": 7098,
+    "class_counts": [
+      4037,
+      2889,
+      172
+    ],
+    "origin_days_with_high_target": 34,
+    "complete_windows": 1228,
+    "missing_cells": 80451,
+    "missing_fraction": 0.029516457100591715,
+    "first_origin": "2023-01-02T02:00:00+08:00",
+    "last_origin": "2023-12-31T18:00:00+08:00",
+    "first_underlying_hour": "2023-01-01T01:00:00+08:00",
+    "last_target_hour": "2024-01-01T00:00:00+08:00"
+  },
+  "train_validation_sha256": "319d4c5255054da9a1bc10506b2d7371afa89f6d613cc2139b0d4dd75cbfcd01",
+  "validation_grid_sha256": "8ece91a73db7b92908bf18e795333bd08d4d11f603d7e2c67cacb0faa74937a3"
+}

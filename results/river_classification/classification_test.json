@@ -1,0 +1,97 @@
+{
+  "settings_sha256": "282f3787ba9bafe9a09602baeee8327342f70fc39da9e0440667f4cc4df5203a",
+  "classes": [
+    "<=1000",
+    ">1000 to <=10000",
+    ">10000"
+  ],
+  "sample_counts": {
+    "raw": 1960,
+    "labeled": 1960,
+    "excluded": {
+      "missing_target": 0,
+      "invalid_or_ambiguous_target": 0
+    },
+    "class_counts": [
+      581,
+      663,
+      716
+    ]
+  },
+  "scores": {
+    "Unreduced": {
+      "accuracy": 0.625,
+      "balanced_accuracy": 0.6249005717853834,
+      "macro_f1": 0.6281489668534851,
+      "confusion": [
+        [
+          373,
+          178,
+          30
+        ],
+        [
+          153,
+          383,
+          127
+        ],
+        [
+          41,
+          206,
+          469
+        ]
+      ]
+    },
+    "PCA": {
+      "accuracy": 0.6,
+      "balanced_accuracy": 0.6001206788298633,
+      "macro_f1": 0.6031951677071188,
+      "confusion": [
+        [
+          361,
+          188,
+          32
+        ],
+        [
+          175,
+          365,
+          123
+        ],
+        [
+          51,
+          215,
+          450
+        ]
+      ]
+    },
+    "SCF": {
+      "accuracy": 0.5688775510204082,
+      "balanced_accuracy": 0.570462784016308,
+      "macro_f1": 0.5704028704674643,
+      "confusion": [
+        [
+          370,
+          183,
+          28
+        ],
+        [
+          214,
+          305,
+          144
+        ],
+        [
+          71,
+          205,
+          440
+        ]
+      ]
+    }
+  },
+  "training_scf": {
+    "updates": 6,
+    "objective": 0.6290966383264563,
+    "normalized_residual": 6.743839912390957e-13,
+    "orthogonality_error": 1.5836068046375755e-15,
+    "spectral_gap": 0.011045527088735851,
+    "top_eigenvalue_sum": -4.996003610813204e-16
+  }
+}

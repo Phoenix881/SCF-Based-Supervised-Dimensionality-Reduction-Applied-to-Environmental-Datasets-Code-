@@ -1,0 +1,173 @@
+{
+  "settings_sha256": "282f3787ba9bafe9a09602baeee8327342f70fc39da9e0440667f4cc4df5203a",
+  "frozen_artifact_sha256": {
+    "classification_settings.json": "282f3787ba9bafe9a09602baeee8327342f70fc39da9e0440667f4cc4df5203a",
+    "classification_test.json": "de280081a0a25ea00cce010358c4d4e35a0ae87bbeb07902bd2a33460dadba81",
+    "validation_grid.csv": "54210340d043298a85e10db28ce41ec5e04e4d1c8fd349e4b732cab1bf1ddffc"
+  },
+  "classification": {
+    "k": 8,
+    "alpha": 0.001,
+    "knn": {
+      "n_neighbors": 5,
+      "weights": "uniform",
+      "metric": "euclidean",
+      "algorithm": "kd_tree",
+      "n_jobs": 1
+    },
+    "scf": {
+      "tol": 1e-10,
+      "max_iter": 100
+    },
+    "years": {
+      "Train": [
+        2015,
+        2022
+      ],
+      "Validation": [
+        2023,
+        2023
+      ],
+      "Test": [
+        2024,
+        2025
+      ]
+    },
+    "features": [
+      "5-Day Biochemical Oxygen Demand (mg/L)",
+      "Ammonia-Nitrogen (mg/L)",
+      "Barium (μg/L)",
+      "Chemical Oxygen Demand (mg/L)",
+      "Chloride (mg/L)",
+      "Chlorophyll-𝘢 (μg/L)",
+      "Conductivity (μS/cm)",
+      "Copper (μg/L)",
+      "Dissolved Oxygen (mg/L)",
+      "Fluoride (mg/L)",
+      "Iron (μg/L)",
+      "Manganese (μg/L)",
+      "Nickel (μg/L)",
+      "Nitrate-Nitrogen (mg/L)",
+      "Nitrite-Nitrogen (mg/L)",
+      "Orthophosphate Phosphorus (mg/L)",
+      "pH",
+      "Phaeopigment (μg/L)",
+      "Silica (as SiO₂) (mg/L)",
+      "Suspended solids (mg/L)",
+      "Total Kjeldahl Nitrogen (mg/L)",
+      "Total Organic Carbon (mg/L)",
+      "Total Phosphorus (mg/L)",
+      "Total Solids (mg/L)",
+      "Total Volatile Solids (mg/L)",
+      "Turbidity (NTU)",
+      "Water Temperature (°C)",
+      "Zinc (μg/L)"
+    ],
+    "log_columns": [
+      "5-Day Biochemical Oxygen Demand (mg/L)",
+      "Ammonia-Nitrogen (mg/L)",
+      "Barium (μg/L)",
+      "Chemical Oxygen Demand (mg/L)",
+      "Chloride (mg/L)",
+      "Chlorophyll-𝘢 (μg/L)",
+      "Conductivity (μS/cm)",
+      "Copper (μg/L)",
+      "Fluoride (mg/L)",
+      "Iron (μg/L)",
+      "Manganese (μg/L)",
+      "Nickel (μg/L)",
+      "Nitrate-Nitrogen (mg/L)",
+      "Nitrite-Nitrogen (mg/L)",
+      "Orthophosphate Phosphorus (mg/L)",
+      "Phaeopigment (μg/L)",
+      "Silica (as SiO₂) (mg/L)",
+      "Suspended solids (mg/L)",
+      "Total Kjeldahl Nitrogen (mg/L)",
+      "Total Organic Carbon (mg/L)",
+      "Total Phosphorus (mg/L)",
+      "Total Solids (mg/L)",
+      "Total Volatile Solids (mg/L)",
+      "Turbidity (NTU)",
+      "Zinc (μg/L)"
+    ]
+  },
+  "dimensions": [
+    28,
+    56,
+    112,
+    224,
+    448
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "gaussian_rng": "NumPy default_rng (PCG64)",
+  "gaussian_design": "Independent train/test substreams in that order, standardized on training, nested prefixes",
+  "timing": "perf_counter wall seconds. Fit includes projection fit, train transform and classifier fit. Predict includes test transform and classifier prediction. Real-data preprocessing is shared and excluded.",
+  "seed_sd": "Sample SD across Gaussian draws on the same data (ddof=1)",
+  "visualization": {
+    "k": 2,
+    "alpha": 0.001
+  },
+  "river_convergence": {
+    "dimensions": [
+      28,
+      448
+    ],
+    "seed_for_448": 0,
+    "local_source_error_max": 0.1,
+    "min_local_transitions": 3,
+    "reference": "Brent root of the top-k sum, full eigh at root"
+  },
+  "example2": {
+    "m": 20,
+    "k": 10,
+    "alpha": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ],
+    "max_iter": 100,
+    "residual_tolerance": 1e-14,
+    "start": "First k coordinate vectors"
+  },
+  "python": "3.9.6",
+  "platform": "macOS-15.5-arm64-arm-64bit",
+  "cpu": "arm",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "pandas": "2.3.3",
+  "sklearn": "1.6.1",
+  "matplotlib": "3.9.4",
+  "veclib_maximum_threads": "1",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libopenblas",
+      "version": "0.3.27",
+      "threading_layer": "pthreads",
+      "architecture": "neoversen1"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "version": null
+    }
+  ]
+}

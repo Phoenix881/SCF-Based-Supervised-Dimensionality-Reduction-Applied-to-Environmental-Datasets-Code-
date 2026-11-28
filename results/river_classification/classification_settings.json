@@ -1,0 +1,244 @@
+{
+  "features": [
+    "5-Day Biochemical Oxygen Demand (mg/L)",
+    "Ammonia-Nitrogen (mg/L)",
+    "Barium (μg/L)",
+    "Chemical Oxygen Demand (mg/L)",
+    "Chloride (mg/L)",
+    "Chlorophyll-𝘢 (μg/L)",
+    "Conductivity (μS/cm)",
+    "Copper (μg/L)",
+    "Dissolved Oxygen (mg/L)",
+    "Fluoride (mg/L)",
+    "Iron (μg/L)",
+    "Manganese (μg/L)",
+    "Nickel (μg/L)",
+    "Nitrate-Nitrogen (mg/L)",
+    "Nitrite-Nitrogen (mg/L)",
+    "Orthophosphate Phosphorus (mg/L)",
+    "pH",
+    "Phaeopigment (μg/L)",
+    "Silica (as SiO₂) (mg/L)",
+    "Suspended solids (mg/L)",
+    "Total Kjeldahl Nitrogen (mg/L)",
+    "Total Organic Carbon (mg/L)",
+    "Total Phosphorus (mg/L)",
+    "Total Solids (mg/L)",
+    "Total Volatile Solids (mg/L)",
+    "Turbidity (NTU)",
+    "Water Temperature (°C)",
+    "Zinc (μg/L)"
+  ],
+  "classes": [
+    "<=1000",
+    ">1000 to <=10000",
+    ">10000"
+  ],
+  "years": {
+    "Train": [
+      2015,
+      2022
+    ],
+    "Validation": [
+      2023,
+      2023
+    ],
+    "Test": [
+      2024,
+      2025
+    ]
+  },
+  "censoring": "Half the row-specific upper bound for predictors. Assign a target only if its class is definite.",
+  "preprocessing": "Training median, selected log1p in native units, training mean and population SD.",
+  "fit_period": "Train",
+  "pca": "Full SVD, centered, no whitening",
+  "scatter": "Both scatters divided by the training row count. Add alpha times identity to within-class scatter.",
+  "representation": "Euclidean KNN on standardized predictors or their projected coordinates with no further scaling.",
+  "row_order": "Sort by station and sampling date within each split.",
+  "knn": {
+    "n_neighbors": 5,
+    "weights": "uniform",
+    "metric": "euclidean",
+    "algorithm": "kd_tree",
+    "n_jobs": 1
+  },
+  "scf": {
+    "tol": 1e-10,
+    "max_iter": 100
+  },
+  "dimensions_grid": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "alpha_grid": [
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "log_grid": {
+    "raw": [],
+    "two_tails": [
+      "5-Day Biochemical Oxygen Demand (mg/L)",
+      "Turbidity (NTU)"
+    ],
+    "chemistry": [
+      "5-Day Biochemical Oxygen Demand (mg/L)",
+      "Ammonia-Nitrogen (mg/L)",
+      "Barium (μg/L)",
+      "Chemical Oxygen Demand (mg/L)",
+      "Chloride (mg/L)",
+      "Chlorophyll-𝘢 (μg/L)",
+      "Conductivity (μS/cm)",
+      "Copper (μg/L)",
+      "Fluoride (mg/L)",
+      "Iron (μg/L)",
+      "Manganese (μg/L)",
+      "Nickel (μg/L)",
+      "Nitrate-Nitrogen (mg/L)",
+      "Nitrite-Nitrogen (mg/L)",
+      "Orthophosphate Phosphorus (mg/L)",
+      "Phaeopigment (μg/L)",
+      "Silica (as SiO₂) (mg/L)",
+      "Suspended solids (mg/L)",
+      "Total Kjeldahl Nitrogen (mg/L)",
+      "Total Organic Carbon (mg/L)",
+      "Total Phosphorus (mg/L)",
+      "Total Solids (mg/L)",
+      "Total Volatile Solids (mg/L)",
+      "Turbidity (NTU)",
+      "Zinc (μg/L)"
+    ]
+  },
+  "selection": "Maximize mean validation macro F1 across the three methods with shared log mode and reduced dimension. Exact ties follow log, dimension and alpha grid order.",
+  "sample_counts": {
+    "Train": {
+      "raw": 7365,
+      "labeled": 7365,
+      "excluded": {
+        "missing_target": 0,
+        "invalid_or_ambiguous_target": 0
+      },
+      "class_counts": [
+        2124,
+        2538,
+        2703
+      ]
+    },
+    "Validation": {
+      "raw": 984,
+      "labeled": 984,
+      "excluded": {
+        "missing_target": 0,
+        "invalid_or_ambiguous_target": 0
+      },
+      "class_counts": [
+        281,
+        331,
+        372
+      ]
+    }
+  },
+  "validation_grid_sha256": "54210340d043298a85e10db28ce41ec5e04e4d1c8fd349e4b732cab1bf1ddffc",
+  "log_mode": "chemistry",
+  "log_columns": [
+    "5-Day Biochemical Oxygen Demand (mg/L)",
+    "Ammonia-Nitrogen (mg/L)",
+    "Barium (μg/L)",
+    "Chemical Oxygen Demand (mg/L)",
+    "Chloride (mg/L)",
+    "Chlorophyll-𝘢 (μg/L)",
+    "Conductivity (μS/cm)",
+    "Copper (μg/L)",
+    "Fluoride (mg/L)",
+    "Iron (μg/L)",
+    "Manganese (μg/L)",
+    "Nickel (μg/L)",
+    "Nitrate-Nitrogen (mg/L)",
+    "Nitrite-Nitrogen (mg/L)",
+    "Orthophosphate Phosphorus (mg/L)",
+    "Phaeopigment (μg/L)",
+    "Silica (as SiO₂) (mg/L)",
+    "Suspended solids (mg/L)",
+    "Total Kjeldahl Nitrogen (mg/L)",
+    "Total Organic Carbon (mg/L)",
+    "Total Phosphorus (mg/L)",
+    "Total Solids (mg/L)",
+    "Total Volatile Solids (mg/L)",
+    "Turbidity (NTU)",
+    "Zinc (μg/L)"
+  ],
+  "k": 8,
+  "alpha": 0.001,
+  "mean_validation_macro_f1": 0.622384362004564,
+  "validation_scores": {
+    "Unreduced": {
+      "accuracy": 0.6402439024390244,
+      "balanced_accuracy": 0.6395103130554296,
+      "macro_f1": 0.642788565923031,
+      "confusion": [
+        [
+          185,
+          91,
+          5
+        ],
+        [
+          65,
+          192,
+          74
+        ],
+        [
+          21,
+          98,
+          253
+        ]
+      ]
+    },
+    "PCA": {
+      "accuracy": 0.6351626016260162,
+      "balanced_accuracy": 0.6348936297626029,
+      "macro_f1": 0.6375728620176772,
+      "confusion": [
+        [
+          183,
+          85,
+          13
+        ],
+        [
+          65,
+          196,
+          70
+        ],
+        [
+          24,
+          102,
+          246
+        ]
+      ]
+    },
+    "SCF": {
+      "accuracy": 0.5853658536585366,
+      "balanced_accuracy": 0.5888003997214805,
+      "macro_f1": 0.5867916580729841,
+      "confusion": [
+        [
+          190,
+          80,
+          11
+        ],
+        [
+          97,
+          158,
+          76
+        ],
+        [
+          34,
+          110,
+          228
+        ]
+      ]
+    }
+  }
+}

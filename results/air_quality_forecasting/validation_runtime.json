@@ -1,0 +1,17 @@
+{
+  "environment": {
+    "machine": "arm64",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "sklearn": "1.6.1",
+    "thread_limit_requested": 1
+  },
+  "preprocessing": {
+    "fit_s": 0.0911462919999999,
+    "transform_train_s": 0.01543779199999995,
+    "transform_evaluation_s": 0.013780375000000067
+  },
+  "elapsed_s": 11.935394208
+}
