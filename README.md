@@ -10,7 +10,7 @@ The study classifies Hong Kong river samples into exploratory *Escherichia coli*
 - For AQHI, projections compressed 384 inputs to 16 coordinates. SCF had the highest accuracy (82.05%), while PCA had the highest macro F1 and detected 33 of 209 high targets, compared with 20 for SCF.
 - The SCF solver reached a numerically verified training optimum in both studies. The AQHI result shows why evaluating the fit requires both numerical checks and measures of what the classifier misses.
 
-The [executed notebook](main.ipynb) and [offline HTML demonstration](demo.html) give the ten-minute presentation. The notebook refits the original river classifiers and runs the SCF solver on the AQHI training data.
+The notebook refits the original river classifiers and runs the SCF solver on the AQHI training data.
 
 ## Background and motivation
 
